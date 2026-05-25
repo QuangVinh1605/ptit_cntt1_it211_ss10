@@ -1,0 +1,58 @@
+<configuration>
+
+    <springProfile name="dev">
+
+        <appender
+                name="CONSOLE"
+                class="ch.qos.logback.core.ConsoleAppender">
+
+            <encoder>
+                <pattern>
+                    %d{yyyy-MM-dd HH:mm:ss}
+                    %-5level
+                    %logger
+                    - %msg%n
+                </pattern>
+            </encoder>
+
+        </appender>
+
+        <root level="DEBUG">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+
+    </springProfile>
+
+
+    <springProfile name="prod">
+
+        <appender
+                name="FILE"
+                class="ch.qos.logback.core.rolling.RollingFileAppender">
+
+            <file>
+                logs/app.log
+            </file>
+
+            <rollingPolicy
+                    class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+
+                <fileNamePattern>
+                    logs/app-%d{yyyy-MM-dd}.%i.log.gz
+                </fileNamePattern>
+
+                <maxFileSize>
+                    100MB
+                </maxFileSize>
+
+            </rollingPolicy>
+
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="FILE"/>
+        </root>
+
+    </springProfile>
+
+</configuration>
